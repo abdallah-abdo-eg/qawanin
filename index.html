@@ -334,10 +334,13 @@ function renderHome(){
 function amendsBox(L){
   if(!L.amends || !L.amends.length) return null;
   const box = el('div','toc');
+  const hasApplied = L.parts.some(p=>p.items.some(i=>i.note));
   box.innerHTML = '<h3>التعديلات التي وُجدت على البوابة</h3><ul>'+
     L.amends.map(a=>'<li><a href="'+esc(a.u)+'" target="_blank" rel="noopener">'+esc(a.t)+'</a>'+
       (a.d?' <span style="color:rgba(77,53,51,.55)">— '+esc(a.d)+'</span>':'')+'</li>').join('')+
-    '</ul><p class="note">القائمة من نتائج البحث على البوابة وقد تكون ناقصة، ولم يُدمج نص التعديل في المواد. حالة كل مادة غير محددة إلا إذا نصّ مصدر على خلاف ذلك.</p>';
+    '</ul><p class="note">القائمة من نتائج البحث على البوابة وقد تكون ناقصة.'+
+    (hasApplied?' نصوص التعديلات المدرجة مُطبَّقة على المواد المنقولة، وأسفل كل مادة معدَّلة سطر يبيّن مصدرها.':' لم يُدمج نص التعديل في المواد.')+
+    ' حالة كل مادة غير محددة إلا إذا نصّ مصدر على خلاف ذلك.</p>';
   return box;
 }
 
