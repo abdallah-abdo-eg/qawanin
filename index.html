@@ -107,9 +107,10 @@ footer{margin:26px 0 0;padding:14px 0 0;border-top:1px solid rgba(77,53,51,.1);f
 <script src="data-index.js"></script>
 <script src="data-laws-1.js"></script>
 <script src="data-laws-2.js"></script>
+<script src="data-laws-3.js"></script>
 <script src="data-regs.js"></script>
 <script>
-const DATA = {index: window.DATA_INDEX, laws: (window.DATA_LAWS_1||[]).concat(window.DATA_LAWS_2||[]), regs: window.DATA_REGS||[]};
+const DATA = {index: window.DATA_INDEX, laws: (window.DATA_LAWS_1||[]).concat(window.DATA_LAWS_2||[]).concat(window.DATA_LAWS_3||[]), regs: window.DATA_REGS||[]};
 
 ;
 const IDX = DATA.index, LAWS = DATA.laws, REGS = DATA.regs || [];
@@ -201,11 +202,16 @@ REGS.forEach(R=>{
 
 /* ---------- index search ---------- */
 const IDXN = IDX.map(x=>({...x, nt:' '+norm(x.t)+' '}));
+/* نصوص كاملة ليست في فهرس منشورات (مثل القوانين الصادرة بعد بناء الفهرس) — تُبحث بالرقم أو الاسم */
+const HAVE = new Set(IDX.map(x=>x.n+'/'+x.y));
+const EXTRN = DOCS.filter(d=>!HAVE.has(d.L.num+'/'+d.L.year))
+  .map(d=>({t:d.L.full,n:d.L.num,y:d.L.year,s:d.L.sector,u:d.L.src,nt:' '+norm(d.L.full)+' '}));
+const ALLN = IDXN.concat(EXTRN);
 function searchIndex(qts, raw){
   const digits = digitsOf(raw);
   if(!qts.length && !digits.length) return [];
   const scored = [];
-  for(const x of IDXN){
+  for(const x of ALLN){
     let sc = 0, all = true;
     for(const t of qts){ if(x.nt.includes(t)) sc += 2; else all = false; }
     if(all && qts.length>1) sc += 8;
