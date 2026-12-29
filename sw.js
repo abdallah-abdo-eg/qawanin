@@ -1,4 +1,4 @@
-const CACHE = 'qawanin-v30';
+const CACHE = 'qawanin-v31';
 const FILES = ['./manifest.json', './icon-192.png', './icon-512.png', './data-index.js', './data-laws-1.js', './data-laws-2.js', './data-laws-3.js', './data-regs.js'];
 const isData = u => /data-[a-z0-9-]+\.js$/.test(u);
 self.addEventListener('install', e => {
